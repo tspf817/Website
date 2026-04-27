@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Sacred Palm Foundation supports education, scholarship assistance, school payments, youth enrichment, and humanitarian relief initiatives." />
+  <title>The Sacred Palm Foundation | Education, Scholarship & Relief</title>
+
+  <style>
+    :root {
+      --cream: #fff8f0;
+      --ivory: #fffdf8;
+      --gold: #b88a3d;
+      --gold-dark: #8c6528;
+      --ink: #1e1a16;
+      --muted: #6d6257;
+      --soft: #f4eadc;
+      --line: rgba(184, 138, 61, 0.28);
+      --shadow: 0 22px 60px rgba(30, 26, 22, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(184, 138, 61, 0.14), transparent 32%),
+        linear-gradient(180deg, #fffaf3 0%, var(--cream) 45%, #fffdf8 100%);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(1160px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: #17130f;
+      color: #f8ead6;
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      padding: 9px 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(255, 248, 240, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand strong {
+      font-family: Georgia, 'Times New Roman', serif;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-dark);
+      font-size: 15px;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      opacity: 0.82;
+    }
+
+    nav a:hover {
+      color: var(--gold-dark);
+      opacity: 1;
+    }
+
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+      padding: 72px 0 64px;
+    }
+
+    .eyebrow {
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(48px, 7.5vw, 90px);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      max-width: 820px;
+    }
+
+    .hero-text {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 660px;
+      margin: 24px 0 30px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: white;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 700;
+      box-shadow: 0 12px 25px rgba(184, 138, 61, 0.2);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--gold-dark);
+      box-shadow: none;
+    }
+
+    .hero-card {
+      position: relative;
+      background: rgba(255, 253, 248, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card:before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 7px;
+      background: linear-gradient(90deg, var(--gold), #ead4a5, var(--gold-dark));
+    }
+
+    .hero-card h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p, .hero-card li {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .hero-card ul {
+      padding-left: 18px;
+      margin: 18px 0 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      background: var(--cream);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold-dark);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    section {
+      padding: 72px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 0.42fr 1fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 790px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(255, 253, 248, 0.96);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 12px 32px rgba(30, 26, 22, 0.05);
+    }
+
+    .card h3 {
+      color: var(--ink);
+      font-size: 24px;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .tag {
+      display: inline-block;
+      color: var(--gold-dark);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      margin-bottom: 15px;
+    }
+
+    .payment-card {
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .payment-card .mini {
+      margin-top: 18px;
+      color: var(--gold-dark);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .notice {
+      margin-top: 22px;
+      background: #17130f;
+      color: #f8ead6;
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid rgba(184, 138, 61, 0.5);
+    }
+
+    .notice strong {
+      color: #f0cf8d;
+    }
+
+    .notice p {
+      margin: 8px 0 0;
+      color: #efe0c9;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .list li {
+      margin: 10px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .contact-label {
+      display: block;
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+
+    footer {
+      padding: 34px 0 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .section-head,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3,
+      .grid-4,
+      .contact-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 48px;
+        min-height: auto;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">Secure payment links and QR codes are used only for clearly identified school, scholarship, relief, and foundation support purposes.</div>
+
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <strong>The Sacred Palm Foundation</strong>
+        <span>Education • Scholarship • Relief</span>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#payments">Payments</a>
+        <a href="#policies">Policies</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">A mission-centered nonprofit initiative</div>
+        <h1>Restoring hope. Empowering generations.</h1>
+        <p class="hero-text">The Sacred Palm Foundation supports families and communities through education, youth enrichment, scholarship assistance, school-related programs, and humanitarian relief initiatives.</p>
+        <div class="actions">
+          <a class="btn" href="#payments">Payment Categories</a>
+          <a class="btn secondary" href="#contact">Contact Support</a>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h2>Organization Overview</h2>
+        <p>Inspired by the legacy of Annette Lucy Reuben Thomas, our work is rooted in compassion, excellence, family support, and community impact.</p>
+        <ul>
+          <li>Based in New Jersey, United States</li>
+          <li>Serving education, scholarship, and relief needs</li>
+          <li>Currently in the process of obtaining official 501(c)(3) status</li>
+        </ul>
+        <div class="stats">
+          <div class="stat"><strong>4</strong><span>Payment Categories</span></div>
+          <div class="stat"><strong>3</strong><span>Core Programs</span></div>
+          <div class="stat"><strong>NJ</strong><span>Based Organization</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>About Us</h2>
+          <p>The Sacred Palm Foundation is committed to uplifting families through impactful programs that provide access to education, youth development, scholarships, and crisis support. We are building a transparent, service-centered organization where every payment, contribution, and partnership has a clearly identified purpose.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Programs</h2>
+          <p>Our programs are designed to support families, students, and communities through structured educational services, scholarship assistance, and relief-based outreach.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="tag">Education</span>
+            <h3>Sacred Palm Academy</h3>
+            <p>Educational programming, enrollment-related payments, school materials, activity costs, family support, and academy development connected to New Jersey and Grenada initiatives.</p>
+          </article>
+
+          <article class="card">
+            <span class="tag">Scholarship</span>
+            <h3>The Gentle Lioness Award</h3>
+            <p>A scholarship initiative created to assist students and families with education-related costs, supplies, enrichment opportunities, and academic advancement.</p>
+          </article>
+
+          <article class="card">
+            <span class="tag">Relief</span>
+            <h3>Community Relief</h3>
+            <p>Humanitarian and emergency support for families and communities affected by hardship, disaster, or urgent need, including Caribbean hurricane relief efforts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="payments">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Payments & Giving</h2>
+          <p>The Sacred Palm Foundation accepts secure payments and contributions for clearly identified purposes. Payment links and QR codes will identify whether funds are intended for school payments, scholarship giving, relief donations, or general foundation support.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card payment-card">
+            <div>
+              <span class="tag">School</span>
+              <h3>School Payments</h3>
+              <p>For academy-related fees, enrollment items, school supplies, approved activity costs, and education program expenses.</p>
+            </div>
+            <div class="mini">Payment purpose listed at checkout</div>
+          </article>
+
+          <article class="card payment-card">
+            <div>
+              <span class="tag">Scholarship</span>
+              <h3>Scholarship Giving</h3>
+              <p>For student support, scholarship assistance, educational access, supplies, and enrichment through The Gentle Lioness Award.</p>
+            </div>
+            <div class="mini">Scholarship support</div>
+          </article>
+
+          <article class="card payment-card">
+            <div>
+              <span class="tag">Relief</span>
+              <h3>Relief Donations</h3>
+              <p>For hurricane relief, urgent family assistance, emergency supplies, and community crisis-response initiatives.</p>
+            </div>
+            <div class="mini">Emergency support</div>
+          </article>
+
+          <article class="card payment-card">
+            <div>
+              <span class="tag">General</span>
+              <h3>Foundation Support</h3>
+              <p>For program development, outreach, administrative costs, technology, supplies, and operational needs connected to our mission.</p>
+            </div>
+            <div class="mini">Mission operations</div>
+          </article>
+        </div>
+
+        <div class="notice">
+          <strong>Important donation status notice:</strong>
+          <p>The Sacred Palm Foundation is currently in the process of obtaining official 501(c)(3) status. Contributions may not be tax-deductible unless and until eligibility is confirmed under applicable law. Payments and donations are applied toward the selected program area whenever possible.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="policies">
+      <div class="wrap split">
+        <div class="card">
+          <span class="tag">Transparency</span>
+          <h3>Use of Funds</h3>
+          <p>All payments and donations are reviewed and allocated toward the stated purpose whenever possible. If a program need changes, funds may be redirected to a closely related charitable, educational, scholarship, relief, or operational purpose consistent with the Foundation’s mission.</p>
+        </div>
+
+        <div class="card">
+          <span class="tag">Payment Support</span>
+          <h3>Questions, Refunds & Inquiries</h3>
+          <p>Questions about payments, refunds, donation use, school-related charges, scholarship support, or relief contributions may be directed to our support email.</p>
+          <ul class="list">
+            <li>Payment descriptions should match the selected program purpose.</li>
+            <li>Support inquiries are reviewed through our official email.</li>
+            <li>We do not sell donor or family contact information.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Contact</h2>
+          <p>For family inquiries, donor questions, partnerships, school-related payments, scholarship support, or relief program questions, please contact us directly.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <span class="contact-label">Email</span>
+            <p>support@thesacredpalmfoundation.org</p>
+          </div>
+          <div class="card">
+            <span class="contact-label">Location</span>
+            <p>New Jersey, United States</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 The Sacred Palm Foundation. All rights reserved.</div>
+      <div>Restoring Hope. Empowering Generations.</div>
+    </div>
+  </footer>
+</body>
+</html>
